@@ -1,0 +1,20 @@
+1. Difference between RDD & Dataframes
+2. What are the challenges you face in spark?
+3. What is difference between reduceByKey & groupByKey?
+4. What is the difference between Persist and Cache?
+5. What is the Advantage of a Parquet File?
+6. What is a Broadcast Join ?
+7. What is Difference between Coalesce and Repartition?
+8. What are the roles and responsibility of driver in spark Architecture?
+9. What is meant by Data Skewness? How is it deal? 
+10. What are the optimisation techniques used in Spark?
+11. What is Difference Between Map and FlatMap?
+12. What are accumulator and BroadCast Variables?
+13. What is a OOM Issue, how to deal it?
+14. what are tranformation in spark? Type of Transformation?
+15. Tell me some action in spark that you used ?
+16. What is the role of Catalyst Optimizer ?
+17. what is the checkpointing?
+18. Differernt between Slided() and grouped()
+19. What do you understand by Lazy Evaluation ?
+20. How to convert Rdd to Dataframe?

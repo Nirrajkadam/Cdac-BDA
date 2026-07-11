@@ -1,0 +1,260 @@
+# Java Interview Questions
+
+## Why we can not declare multiple public classes in single .java file? Name of public class must be same as file name.
+* Simple answer: Java Language Specification (JLS).
+    * One .java file can have single public class.
+* Reason: To make Java compilation faster & efficient.
+    * class MyClass (*.java) --> Compiler --> MyClass.class
+    * public classes are accessible outside the package.
+    * pkg1 --> File1.java --> class File2 and public class File3
+    * pkg2 --> File4.java --> import pkg1.File3;
+    * Compiler --> javac File4.java --> compiler cannot understand the class is public, until all other classes are already compiled.
+    * To make compilation efficient/faster, JLS force to have public classname same as filename. Obviously only one class can be public in a file.
+
+## How can we pass argument to the method by reference? Explain with example?
+* In Java all args are passed by value.
+    * Objects are passed by reference.
+    * References are passed by value.
+* When passed by reference, actual args can be modified in the function.
+* To achiven the effect of pass by reference we can do two things.
+    * Use wrapper class objects (instead of primitive types).
+    * Wrap the object references into arrays and pass them.
+
+    ```Java
+    static void swap(int a, int b) {
+        int t = a;
+        a = b;
+        b = t;
+    }
+    ```
+
+    ```Java
+    static void swap(int[] arr) {
+        int t = arr[0];
+        arr[0] = arr[1];
+        arr[1] = t;
+    }
+
+    static void main(String[] args) {
+        int[] arr = new int[] {10, 20};
+        swap(arr);
+    }
+    ```
+
+## Which are the advantages and disadvantages of generics?
+### Advantage: Type-safety.
+    ```Java
+    List list = new ArrayList(); // list of objects
+    list.add("Nilesh");
+    list.add("Nitin");
+    list.add(1234);
+    list.add("Rahul");
+    for(String ele:list)    // exception for ele 1234 -- ClassCastException -- Integer -> String XXX
+        sysout(ele);    
+    ```
+
+    ```Java
+    List<String> list = new ArrayList<>(); // list of strings
+    list.add("Nilesh");
+    list.add("Nitin");
+    list.add(1234); // compiler error
+    list.add("Rahul");
+    for(String ele:list)
+        sysout(ele);    
+    ```
+
+### Java generics limitations
+* https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html
+* Cannot Instantiate Generic Types with Primitive Types.
+    * List<int> list = new ArrayList<>(); // error
+* Cannot Create Instances of Type Parameters
+    * T obj = new T(); // error
+* Cannot Declare Static Fields Whose Types are Type Parameters
+    * static T obj; // error
+* Cannot Use Casts or instanceof With Parameterized Types
+    * obj = (T)obj2; // error
+    * obj instanceof T // error
+* Cannot Create Arrays of Parameterized Types
+    * T[] arr = new T[5]; // error
+* Cannot Create, Catch, or Throw Objects of Parameterized Types
+    * catch(T obj) // error
+* Cannot Overload a Method Where the Formal Parameter Types of Each Overload Erase to the Same Raw Type
+    * void fun(Set<String> obj);
+    * void fun(Set<Integer> obj); // error
+
+### Internals
+* At JVM level all collections are still of Object type.
+    * List obj = new ArrayList();
+    * List<String> obj = new ArrayList<>();
+* The typesafety is implemented only at compiler level.
+    * Compiler removes param type information -- Type erasure.
+
+## What is difference between Comparable and Comparator?
+* Comparable: int compareTo(T other);
+* Comparator: int compare(T ob1, T ob2);
+* Comparable: Natural sorting -- defined by the owner of class.
+    * e.g. String class --> Comparable --> Asc sorting
+    * Comparision logic is inside the class.
+* Comparator: Customized sorting -- decided by the user of the class.
+    * Arrays.sort(arr, (s1,s2) -> -1 * s1.compareTo(s2)); // Desc sort
+    * There can be multiple comparators depending on each requirement.
+        * Array of emps: sort on sal, sort on name, sort on dept, sort on job, ...
+
+## What is fail-fast and fail-safe iterator?
+
+### Fail-fast Iterator
+    ```Java
+    List<String> list = new ArrayList<>();
+    // ...
+    
+    // Thread 1 -- traversing the collection
+    Iterator<String> itr = list.iterator();
+    while(itr.hasNext()) {
+        String ele = itr.next();
+        sysout(ele);
+    }
+
+    // Thread 2 -- structural change
+    list.add("Test");
+    ```
+    * ConcurrentModificationException into the iterator. Such iterators are "Fail-fast iterators".
+        * Iterator already decided the traversing mechanism and it is working on main/original collection.
+        * You can still modify the collection using iterator method --> remove().
+
+### Fail-safe Iterator
+    * Works on copy of the collection.
+    * Even if collection is modified, still no exception is raised in iterator.
+    * Fail-safe iterators are available for specialized/concurrent collection e.g. ConcurrentHashMap, CopyOnWriteArrayList, ...
+
+    ```Java
+    List<String> list = new CopyOnWriteArrayList<>();
+    // ...
+    
+    // Thread 1 -- traversing the collection
+    Iterator<String> itr = list.iterator();
+    while(itr.hasNext()) {
+        String ele = itr.next();
+        sysout(ele);
+    }
+
+    // Thread 2 -- structural change
+    list.add("Test");
+    ```
+* https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
+
+
+## What is serialization and deserialization? What is significance of SerialVersionUID?
+
+## OOP: Object Slicling
+    ```Java
+    class Person {
+        // ... name, address, age
+        public void setAge(int age) { ... }
+        public void display() { ... }
+    }
+
+    class Employeee extends Person {
+        // ... id, salary, dept
+        public void setSalary(double salary) { ... }
+        public void display() { ... }   // method overriding
+    }
+    ```
+
+    ```Java
+    Employeee e1 = new Employeee();
+    e1.setSalary(...);
+    e1.setAge(...); // setAge() is inherited from Person to Employeee
+    e1.display(); // Employeee.display()
+
+    Person p1 = new Person();
+    p1.setSalary(...); // error: Person do not have setSalary()
+    p1.setAge(...); 
+    p1.display(); // Person.display()
+
+    // Every Employeee is a Person.
+    Person p = new Employeee(); // up-casting -- object slicing
+    ```
+
+    * When sub-class object is referred through a super-class reference, it can only access super class functionalities (and not sub-class functionalities). This is called as object-slicing.
+        * p.setAge(...); // okay
+        * p.setSalary(...); // error
+            ```Java
+            if(p instanceof Employeee) {
+                Employeee e = (Employeee)p; // down-casting
+                e.setSalary(...); // okay
+            }
+            ```
+    * Using super-class reference we can still access overridden methods of sub-class. This is run-time polymorphism -- Dynamic method dispatch
+        * p.display(); // Employeee.display()
+
+* List<String> list = new ArrayList<>();
+    * Loose coupling
+    * Freedom to change the implmentation later without chaning most of the code base.
+* ArrayList<String> list = new ArrayList<>();
+
+* coupling 
+    ```Java
+    void fun(List list) {
+
+    }
+
+    // call
+    fun(new ArrayList());
+    fun(new LinkedList());
+    fun(new Vector());
+    ```
+
+    ```Java
+    void fun(ArrayList list) {
+
+    }
+
+    // call
+    fun(new ArrayList());
+    ```
+    
+    ```Java
+    class MyClass {
+        List list;  // loose
+        // OR
+        // ArrayList list;  // tight 
+    }
+    ```
+
+### Singleton class
+* Design pattern -- Solution to the Common problems
+    * OOP Design pattern
+    * Web Programming Design pattern
+    * Distributed computing Design pattern
+    * Microservice Design pattern
+* OOP Design pattern
+    * Creational, Structural, Behaviourial, ...
+* Singleton
+    * Creational design pattern -- related to object creation
+    * Global variables/objects -- to be accessed throughout the project.
+    * However OOP do not allow globals.
+        * Example1: List of errors to be accessible throughout of the project.
+        * Example2: The single Hibernate SessionFactory to be used for entire project.
+    
+    ```Java
+    class MyClass {
+        // fields & methods -- logic related
+        private MyClass() {
+            // not allowed to create object outside the class due to private ctor
+        }
+
+        private static MyClass obj;
+        static { // called only once for the class
+            obj = new MyClass();
+            // initialization
+        }
+
+        public static MyClass getInstnace() {
+            return obj;
+        }
+    }
+    ```
+
+    ```Java
+        MyClass.getInstnace().method(); // ...
+    ```

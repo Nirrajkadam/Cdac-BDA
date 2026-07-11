@@ -1,0 +1,519 @@
+Write a multi threaded Java program to print prime numbers between 1 to 1000 and Fibonacci series  unto 1000 using two separate threads and find common numbers  using the third thread.
+->
+
+import java.util.ArrayList;
+
+class PrimeThread extends Thread {
+
+    static ArrayList<Integer> primeList = new ArrayList<>();
+
+    public void run() {
+
+        for(int num = 2; num <= 1000; num++) {
+
+            int count = 0;
+
+            for(int i = 1; i <= num; i++) {
+
+                if(num % i == 0)
+                    count++;
+            }
+
+            if(count == 2)
+                primeList.add(num);
+        }
+
+        System.out.println("Prime numbers generated.");
+    }
+}
+
+
+class FibonacciThread extends Thread {
+
+    static ArrayList<Integer> fibList = new ArrayList<>();
+
+    public void run() {
+
+        int a = 0, b = 1;
+
+        fibList.add(a);
+        fibList.add(b);
+
+        while(true) {
+
+            int c = a + b;
+
+            if(c > 1000)
+                break;
+
+            fibList.add(c);
+
+            a = b;
+            b = c;
+        }
+
+        System.out.println("Fibonacci series generated.");
+    }
+}
+
+
+class CommonThread extends Thread {
+
+    public void run() {
+
+        System.out.println("\nCommon numbers:");
+
+        for(int num : PrimeThread.primeList) {
+
+            if(FibonacciThread.fibList.contains(num))
+                System.out.print(num + " ");
+        }
+    }
+}
+
+
+class TestThreads {
+
+    public static void main(String args[]) throws Exception {
+
+        PrimeThread t1 = new PrimeThread();
+        FibonacciThread t2 = new FibonacciThread();
+
+        t1.start();
+        t2.start();
+
+        // wait until both finish
+        t1.join();
+        t2.join();
+
+        CommonThread t3 = new CommonThread();
+        t3.start();
+    }
+}import java.util.ArrayList;
+
+class PrimeThread extends Thread {
+
+    static ArrayList<Integer> primeList = new ArrayList<>();
+
+    public void run() {
+
+        for(int num = 2; num <= 1000; num++) {
+
+            int count = 0;
+
+            for(int i = 1; i <= num; i++) {
+
+                if(num % i == 0)
+                    count++;
+            }
+
+            if(count == 2)
+                primeList.add(num);
+        }
+
+        System.out.println("Prime numbers generated.");
+    }
+}
+
+
+class FibonacciThread extends Thread {
+
+    static ArrayList<Integer> fibList = new ArrayList<>();
+
+    public void run() {
+
+        int a = 0, b = 1;
+
+        fibList.add(a);
+        fibList.add(b);
+
+        while(true) {
+
+            int c = a + b;
+
+            if(c > 1000)
+                break;
+
+            fibList.add(c);
+
+            a = b;
+            b = c;
+        }
+
+        System.out.println("Fibonacci series generated.");
+    }
+}
+
+
+class CommonThread extends Thread {
+
+    public void run() {
+
+        System.out.println("\nCommon numbers:");
+
+        for(int num : PrimeThread.primeList) {
+
+            if(FibonacciThread.fibList.contains(num))
+                System.out.print(num + " ");
+        }
+    }
+}
+
+
+class TestThreads {
+
+    public static void main(String args[]) throws Exception {
+
+        PrimeThread t1 = new PrimeThread();
+        FibonacciThread t2 = new FibonacciThread();
+
+        t1.start();
+        t2.start();
+
+        // wait until both finish
+        t1.join();
+        t2.join();
+
+        CommonThread t3 = new CommonThread();
+        t3.start();
+    }
+}
+
+
+
+
+
+Q2--------Multithreaded Word Count Program (Multiple Files)-------
+import java.io.*;
+
+class WordCountThread extends Thread {
+
+    String filename;
+
+    WordCountThread(String filename) {
+
+        this.filename = filename;
+    }
+
+    public void run() {
+
+        try {
+
+            BufferedReader br =
+            new BufferedReader(new FileReader(filename));
+
+            int wordCount = 0;
+            String line;
+
+            while((line = br.readLine()) != null) {
+
+                String words[] = line.split("\\s+");
+
+                wordCount += words.length;
+            }
+
+            br.close();
+
+            System.out.println(filename +
+            " word count = " + wordCount);
+
+        }
+
+        catch(Exception e) {
+
+            System.out.println("Error reading file: " + filename);
+        }
+    }
+}
+
+
+class TestWordCount {
+
+    public static void main(String args[]) {
+
+        WordCountThread t1 =
+        new WordCountThread("file1.txt");
+
+        WordCountThread t2 =
+        new WordCountThread("file2.txt");
+
+        t1.start();
+        t2.start();
+    }
+}
+
+Q3---------Read the file (enc_message.txt) and decode the Cipher text and write it into 
+   a file (dec_message.txt)-------------------------
+
+====import java.io.*;
+
+public class DecodeFile {
+    public static void main(String[] args) {
+        int shift = 3; // change shift value if needed
+
+        try {
+            BufferedReader br = new BufferedReader(new FileReader("enc_message.txt"));
+            BufferedWriter bw = new BufferedWriter(new FileWriter("dec_message.txt"));
+
+            String line;
+
+            while ((line = br.readLine()) != null) {
+                String decodedLine = "";
+
+                for (char ch : line.toCharArray()) {
+                    if (Character.isLetter(ch)) {
+                        char base = Character.isUpperCase(ch) ? 'A' : 'a';
+                        decodedLine += (char)((ch - base - shift + 26) % 26 + base);
+                    } else {
+                        decodedLine += ch;
+                    }
+                }
+
+                bw.write(decodedLine);
+                bw.newLine();
+            }
+
+            br.close();
+            bw.close();
+
+            System.out.println("Decoding completed successfully ✅");
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+
+
+
+
+
+
+Q4-------Problem 1: Create Customer class with the relevant information like name, address, id, phone no etc. Write a parameterized constructor and relevant methods (disp(), etc) appropriately.         
+Create Account class with account type, account number, minimum balance etc., Write calculateInterest method (use simple interest – assume time and rate appropriately).
+Create a user defined exception class “NegativeBalanceException” and throw that exception when there is negative balance while calculating the interest.
+Use Account class in Customer class display the details of customer with account information. (No Inheritance – use association only)--------------------------------------------------
+
+
+class NegativeBalanceException extends Exception {
+    public NegativeBalanceException(String message) {
+        super(message);
+    }
+}
+
+
+
+class Account {
+
+    String accountType;
+    int accountNumber;
+    double balance;
+
+    // Parameterized constructor
+    Account(String accountType, int accountNumber, double balance) {
+        this.accountType = accountType;
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    // Method to calculate simple interest
+    double calculateInterest(double rate, int time) throws NegativeBalanceException {
+
+        if (balance < 0) {
+            throw new NegativeBalanceException("Balance is negative. Cannot calculate interest.");
+        }
+
+        double interest = (balance * rate * time) / 100;
+        return interest;
+    }
+
+    // Display account details
+    void dispAccount() {
+        System.out.println("Account Type: " + accountType);
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Balance: " + balance);
+    }
+}
+
+
+
+
+class Customer {
+
+    String name;
+    String address;
+    int id;
+    String phoneNo;
+
+    Account account;   // Association
+
+    // Parameterized constructor
+    Customer(String name, String address, int id, String phoneNo, Account account) {
+        this.name = name;
+        this.address = address;
+        this.id = id;
+        this.phoneNo = phoneNo;
+        this.account = account;
+    }
+
+    // Display customer details
+    void dispCustomer() {
+
+        System.out.println("Customer Name: " + name);
+        System.out.println("Address: " + address);
+        System.out.println("Customer ID: " + id);
+        System.out.println("Phone Number: " + phoneNo);
+
+        System.out.println("\nAccount Details:");
+        account.dispAccount();
+
+        try {
+            double interest = account.calculateInterest(5, 2);
+            System.out.println("Calculated Interest: " + interest);
+        }
+        catch (NegativeBalanceException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+    }
+}
+
+
+public class BankDemo {
+
+    public static void main(String[] args) {
+
+        Account acc = new Account("Saving", 12345, 10000);
+
+        Customer cust = new Customer(
+                "Rahul Sharma",
+                "Mumbai",
+                101,
+                "9876543210",
+                acc
+        );
+
+        cust.dispCustomer();
+    }
+}
+
+
+
+
+Q5------------Problem 7: Interface with Multiple Implementations - Create an interface Payment with a method pay(). Implement this interface in two classes CreditCardPayment and PaypalPayment. Write a PaymentProcessor class that uses the Payment interface to process payments.Problem 7: Interface with Multiple Implementations - Create an interface Payment with a method pay(). Implement this interface in two classes CreditCardPayment and PaypalPayment. Write a PaymentProcessor class that uses the Payment interface to process payments.-------------------
+// Interface
+interface Payment {
+    void pay(double amount);
+}
+
+
+// Credit Card Implementation
+class CreditCardPayment implements Payment {
+
+    public void pay(double amount) {
+        System.out.println("Payment of ₹" + amount + " done using Credit Card.");
+    }
+}
+
+
+// PayPal Implementation
+class PaypalPayment implements Payment {
+
+    public void pay(double amount) {
+        System.out.println("Payment of ₹" + amount + " done using PayPal.");
+    }
+}
+
+
+// Payment Processor Class
+class PaymentProcessor {
+
+    Payment payment;
+
+    // Constructor
+    PaymentProcessor(Payment payment) {
+        this.payment = payment;
+    }
+
+    // Process Payment Method
+    void processPayment(double amount) {
+        payment.pay(amount);
+    }
+}
+
+
+// Main Class
+public class PaymentDemo {
+
+    public static void main(String[] args) {
+
+        // Credit Card Payment
+        Payment credit = new CreditCardPayment();
+        PaymentProcessor processor1 = new PaymentProcessor(credit);
+        processor1.processPayment(5000);
+
+        System.out.println("----------------------");
+
+        // PayPal Payment
+        Payment paypal = new PaypalPayment();
+        PaymentProcessor processor2 = new PaymentProcessor(paypal);
+        processor2.processPayment(2500);
+    }
+}// Interface
+interface Payment {
+    void pay(double amount);
+}
+
+
+// Credit Card Implementation
+class CreditCardPayment implements Payment {
+
+    public void pay(double amount) {
+        System.out.println("Payment of ₹" + amount + " done using Credit Card.");
+    }
+}
+
+
+// PayPal Implementation
+class PaypalPayment implements Payment {
+
+    public void pay(double amount) {
+        System.out.println("Payment of ₹" + amount + " done using PayPal.");
+    }
+}
+
+
+// Payment Processor Class
+class PaymentProcessor {
+
+    Payment payment;
+
+    // Constructor
+    PaymentProcessor(Payment payment) {
+        this.payment = payment;
+    }
+
+    // Process Payment Method
+    void processPayment(double amount) {
+        payment.pay(amount);
+    }
+}
+
+
+// Main Class
+public class PaymentDemo {
+
+    public static void main(String[] args) {
+
+        // Credit Card Payment
+        Payment credit = new CreditCardPayment();
+        PaymentProcessor processor1 = new PaymentProcessor(credit);
+        processor1.processPayment(5000);
+
+        System.out.println("----------------------");
+
+        // PayPal Payment
+        Payment paypal = new PaypalPayment();
+        PaymentProcessor processor2 = new PaymentProcessor(paypal);
+        processor2.processPayment(2500);
+    }
+}

@@ -1,0 +1,372 @@
+1. What is the default permission assigned to newly created directory if umask is 002?
+Answers
+1. rw-rw-r--
+2. rwxrwxr-x
+3. r--r--r--
+4. r--rw-r--
+
+Ans - 2
+
+2. Which of the following sign represent the user home directory?
+Answers
+1. .
+2. /
+3. ~
+4. ..
+
+Ans - 3
+
+3. What is makefile?
+Answers
+1. makefile describes to the make command that how to compile the program
+2. makefile contains various statements related with the compilation of target
+3. makefile contains linux system call file
+4. makefile contains kernel source files
+
+Ans - 1
+
+4. Which command can be used to delete a group from a Linux system?
+Answers
+1. groupm
+2. groupdel
+3. grouprm
+4. rmgroup
+
+Ans - 2
+
+5. Which option of ls command used to view file inode number
+Answers
+1. -l
+2. -o
+3. -a
+4. -i
+
+Ans - 4
+
+6. Which of the following is not a valid login shell in Linux?
+Answers
+1. Z Shell
+2. Bash Shell
+3. Net Shell
+4. C Shell
+
+Ans - 3
+
+7. A _____________ is a variable within a shell program; its value is set from an argument specified on the command line that invokes the program.
+Answers
+1. input parameter
+2. positional parameter
+3. input argument
+4. variable argument
+
+Ans - 2
+
+8. What is the output of the following code: os=Linux echo 1.$os 2."$os" 3.$os 4.'$os'
+Answers
+1. 1.Linux 2.Linux 3.Linux 4.Linux
+2. 1.Linux 2.Linux 3.$os 4.Linux
+3. 1.Linux 2.Linux 3.Linux 4.$os
+4. 1.Linux 2.$os 3.$os 4.$os
+
+Ans - 3
+
+9. Create a new file "new.txt" that is a concatenation of "file1.txt" and "file2.txt"
+Which is the correct command?
+Answers
+1. cp file.txt file2.txt new.txt
+2. cat file1.txt file2.txt > new.txt
+3. mv file[12].txt new.txt
+4. ls file1.txt file2.txt | new.txt
+
+Ans - 2
+
+10. What is the first line in the bash shell script?
+Answers
+1. #/bin/bash
+2. #bash/bin
+3. #!bin/bash
+4. #!/bin/bash
+
+Ans - 4
+
+11. Saas stands for?
+Answers
+1. Software as a service
+2. System Software and services
+3. Software as a system
+4. System as a service
+
+Ans - 1
+
+12. Which of the following is the fundamental unit of the virtualized client in an IaaS deployment?
+Answers
+1. Work unit
+2. Workspace
+3. Workload
+4. Work
+
+Ans - 3
+
+
+13. What is Cloud Computing replacing?
+1: Corporate Data centers
+2: Expensive personal computer hardware
+3: Expensive software upgrade
+Answers
+1. 1,2
+2. 3,2
+3. 1
+4. 1,2,3
+
+Ans - 4
+
+14. Granularity of parallelism refer to
+Answers
+1. Amount of work constituting to the processing element.
+2. It refers to dependencies involved in data
+3. It refer to redundancy in memory storage.
+4. It refer to redundancy in parallel process .
+
+Ans - 1
+
+15. Custom application development is generally done on which type of cloud service?
+Answers
+1. IaaS
+2. SaaS
+3. PaaS
+4. DaaS
+
+Ans - 3
+
+16. What is the proper structure of AWS Global Infrastructure?
+Answers
+1. Regions-->Availability Zones-->Data Centers-->AWS Services
+2. Regions-->Data Centers-->AWS Services
+3. Availability Zones-->Regions-->Data Centers-->AWS Services
+4. Data Centers-->Zones--->Regions-->AWS Services
+
+Ans - 1
+
+17. Which of the following is NOT a component of EC2?
+Answers
+1. Screen Resolution
+2. Amazon Machine Images
+3. Block Storage
+4. Instance Type.
+
+Ans - 1
+
+18. Which feature of cloud computing allow the service to change in size or volume in order to meet user needs?
+Answers
+1. Security
+2. Scalability
+3. Virtualization
+4. Cost saving
+
+Ans - 2
+
+19. The program which provide partitioning, isolation or abstraction is called?
+Answers
+1. virtualization hypervisor
+2. software hypervisor
+3. hardware hypervisor
+4. system hypervisor
+
+Ans - 1
+
+20. ______________is the process of maintaining oversight and administrative control of cloud computing products and services, whether deployed in public, private, or hybrid cloud environments
+Answers
+1. Cloud service
+2. Cloud management
+3. Cloud Security
+4. Cloud monitoring
+
+Ans - 2
+
+21. The properties of a database are
+1: It is an integrated collection of logically related records.
+2: It consolidates separate files into a common pool of data records.
+3: Data stored in a database is independent of the application programs using it.
+Answers
+1. 1,2
+2. 1,3
+3. 2,3
+4. 1,2,3
+
+Ans - 4
+
+22. Which of the following keyword is used with Data Control Language (DCL) statements?
+Answers
+1. SELECT
+2. INSERT
+3. GRANT
+4. DELETE
+
+Ans - 3
+
+23. A type of query that is placed within a WHERE or HAVING clause of another query is called __________.
+Answers
+1. Master query
+2. Sub query
+3. Super query
+4. Multi-query
+
+Ans - 2
+
+24. What is true about joining tables through an equijoin?
+Answers
+1. You can join a maximum of two tables through an equijoin.
+2. You can join a maximum of two columns through an equijoin.
+3. You specify an equijoin condition in the SELECT or FROM clauses of a SELECT statement.
+4. You can join n tables (all having single column primary keys) in a SQL statement by specifying a minimum of n-1 join conditions.
+
+Ans - 4
+
+25. What needs to be added when user want to show results by Descending Order?
+Answers
+1. Descending order cannot be possible.
+2. User can add DESC with Order By clause
+3. User can add ‘<>ASC’ with Order by Clause.
+4. User can add ‘~ASC’ with Order by Clause.
+
+Ans - 2
+
+26. ‘AS’ clause is used in SQL for
+Answers
+1. Selection operation.
+2. Rename operation.
+3. Join operation.
+4. Projection operation.
+
+Ans - 2
+
+27. Key to represent the relationship between tables is called ____________.
+Answers
+1. Primary key
+2. Secondary Key
+3. Foreign Key
+4. Compress key
+
+Ans - 3
+
+28. The ______ operator is used to compare a value to a list of literals values that have been specified.
+Answers
+1. BETWEEN
+2. ANY
+3. IN
+4. ALL
+
+Ans - 1
+
+29. Select ID, GPA from student grades order by GPA ____________ Inorder to give only 10 rank on the whole we should use.
+Answers
+1. upto 10
+2. max 10
+3. limit 10
+4. only 10
+
+Ans - 3
+
+30. What will be the result of the following MySQL command? WHERE end_date IS NULL AND NOT (title=’teller’ OR start_date < ‘2007-01-01’)
+Answers
+1. The result set contains employees who both are tellers and started working for the bank in 2007 or later
+2. The result set contains employees who are only tellers
+3. The result set contains non terminated employees who both are non tellers and started working for the bank from 2007 or later
+4. The result set contains all non terminated employees
+
+Ans - 3
+
+31. In MongoDB, _________ operations modify the data of a single collection.
+Answers
+1. CRUD
+2. GRID
+3. READ
+4. FIND
+
+Ans - 1
+
+32. To terminate an ongoing index build, use the __________ method in the mongo shell.
+Answers
+1. db.killOp()
+2. db.currentOp()
+3. db.removeOp()
+4. db.delOp()
+
+Ans - 1
+
+33. Which of the following authentication method is used by default by MongoDB ?
+Answers
+1. MONGODB-CR
+2. LDAP
+3. SCRAM-SHA-1
+4. MONGO-CR
+
+Ans - 3
+
+34. Which of the following Indexes supported by MongoDB ? 1. Compound Indexes 2. Multikey Indexes 3. Geospatial Indexes
+Answers
+1. 1 ,2
+2. 2,3
+3. 1,3
+4. 1,2,3
+
+Ans - 4
+
+35. What is the output of the following query db.posts.aggregate( [ { $group: { _id: "$author", x: { $sum: $likes } } } ] )
+Answers
+1. Sum of all likes on all posts by an author, grouped by author
+2. A number of posts by an author
+3. Sum of likes on all the posts by all the authors
+4. Average of likes on all the posts of an author, grouped by author
+
+Ans - 1
+
+36. MongoDB stores times in _____ by default, and will convert any local time representations into this form.
+Answers
+1. UTC
+2. GMT
+3. IST
+4. UST
+
+Ans - 1
+
+37. Select the correct query to Dispaly user age in the descending order.
+Answers
+1. db.users.find().sort({age:1})
+2. db.users.find().limit()
+3. db.users.find()
+4. db.users.find().sort(age:-1)
+
+Ans - 4
+
+38. NoSQL databases is used mainly for handling large volumes of ________ data.
+Answers
+1. structured
+2. semi-structured
+3. less-structured
+4. unstructured
+
+Ans - 4
+
+39. How can you check the amount of mapped memory that mongodb is using?
+Answers
+1. mem.mapped
+2. mem.resident
+3. memory.resident
+4. memory.res
+
+Ans - 1
+
+40. Which of the following statement is/are not correct about Redis?
+i-Redis is very fast.
+ii-It supports a server-side locking.
+iii-It is single threaded.
+iv-It has a rich client side library.
+v-It supports Atomic Operation.
+Answers
+1. i,ii
+2. iii
+3. iii,v
+4. iv
+
+Ans - 2

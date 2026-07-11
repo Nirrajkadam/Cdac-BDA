@@ -1,0 +1,15 @@
+# Ignore the folder containing large zip/rar files (>100MB)
+11_Zips_And_Archives/
+
+# Ignore general archive extensions to prevent accidents
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# System files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

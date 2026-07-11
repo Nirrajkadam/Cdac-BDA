@@ -1,0 +1,107 @@
+Interview Questions :
+------------------------
+MVC Controller
+1. What is MVC?
+2. What is Java Bean Class?
+3. What is JSP Components? Name the jsp components (elements).
+4. Name JSP Standard Actions?
+5. Tell Syntax of useBean action tag.
+6. What is the use of id attribute of useBean action tag?
+7. What is the use of class attribute of useBean tag?
+8. Say syntax and use of setProperty action tag.
+9. What is significance of providing * as value to the property attribute of the setProperty tag.
+10. Say syntax and use of getProperty action tag.
+
+Spring
+------------
+1	What is Spring Framework?
+2	What is open source?
+3	What is an application framework?
+4	How is Spring lightweight?
+5	What is Inversion of Control (IoC)?
+6	What is an aspect-oriented container framework?
+7	What are the features of Spring Framework?
+8	What are the differences between Spring & Struts?
+9	What is Java EE?
+10	What are the limitations of Java EE (API)?
+11	What is Boilerplate code? What are the problems if we write the boilerplate code?
+12	Can we say Spring is the replacement of Java EE?
+13	What are the different modules available in Spring?
+14	What is POJO?
+15	What is a Java Bean?
+16	Similarities and Differences between POJO & Java Bean?
+17	What is a Spring Bean?
+18	Java Bean vs Spring Bean?
+19	What are the ways of collaboratin…
+
+Interview Questions
+
+Topic: JSP
+--------------------
+1.  What is JSP?
+2.  Explain JSP Life Cycle.
+3.  What are the advantages of JSP over Servlet?
+4.  How many jsp scripting elements are there?
+5.  Name the scripting elements?
+6.  Tell syntax of all scripting elements .
+7.  Explain the uses of all scripting elements.
+8.  Name jsp implicit objects and the type.
+9.  Explain JSP Directive?
+10.  Say syntax of JSP Directives.
+11.  Name JSP Dierectives and there uses.
+12.  Explain the attributes of include directive.
+13.  Explain the attributes of taglib directive.
+14.  Name the JSP scopes and explain them.
+15. Tell syntax of JSP EL.
+16. Name implicit objects in EL.
+17.  How to print the following using EL 
+18.   application.setAttribute("course","dac");
+19. 66. H…
+Topic : Servlet
+------------------
+23. What is Servlet?
+24. How to create Servlet?
+25. What is web.xml file?
+26. What is container?
+27. Explain Servlet Life Cycle?
+28. Name methods to create request type specific Servlet?
+29. How to write text response using servlet?
+30. What is the difference between sendRedirect() and ReqeustDispatcher?
+31. What is the difference between forward() and include() method of RequestDispatcher?
+32. What is Session?
+33. What are the ways to track session in java?
+34. What is Cookie?
+35. What is HttpSession?
+36. Differenciate between Cookie and HttpSession?
+37. What are the Servlet Scopes? Explain them.
+38. What is Context Parameter and how to access them in Servlet?
+39. Explain HttpServletRequest and HttpServletResponse.
+
+ Interview Question for WJP:
+
+Topic : JDBC
+------------------
+01.What is JDBC?
+02. In which package JDBC API is given?
+03. What is JDBC Driver?
+04. How many types of JDBC Driver given in java?
+05. Explain the Types of JDBC Drivers?
+06. What are the steps to use JDBC API?
+07. What do you mean by loading driver class? How to do it?
+08. What is Connection?
+09. What are the requirements to create connection?
+10. Which class is responsible to create JDBC Connection?
+11. What is Statements?
+12. How many types of statements provided in jdbc?
+13. What is the difference between Statement and PreparedStatement?
+14. How to get Statement type object and PreparedStatement type object?
+15. Explain the ways to execute any query statement?
+16. What is ResultSet?
+17. What is traversing methods in ResultSet?
+18. What is getter methods in ResultSet?
+19. What is transaction?
+20. What is scrollable ResultSet? How to achieve it?
+21. Explain Statement v/s PreparedStatement v/s CallableStatment.
+22. Explain execute() v/s executeUpdate() v/s executeQuery()
+
+Everyone, please solve these interview questions to obtain command on the subject.
